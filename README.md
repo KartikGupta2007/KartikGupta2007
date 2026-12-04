@@ -43,7 +43,6 @@ Pull requests to other projects: merged first, then approved, then in review. Up
 
 | | |
 |---|---|
-| **235+ commits** | across 20 original repositories since Aug 2025 |
 | **570+ automated tests** | 200+ in NexusAI · 370+ in The Lenny Growth Assistant |
 | **400+ DSA problems** | 200+ on Codeforces · 200+ on LeetCode |
 | **🥈 Runner-up** | Scaler AI & RL Hackathon |
