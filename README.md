@@ -24,13 +24,13 @@ CS & AI @ Scaler School of Technology · BS in Data Science @ IIT Madras · Beng
 Pull requests to other projects: merged first, then approved, then in review. Updated daily by a [GitHub Action](.github/workflows/profile.yml) that reads the GitHub API.
 
 <!-- OSS:START -->
-<p align="center"><b>10 pull requests</b> to <b>5 organisations</b> · <b>1</b> merged · <b>2</b> approved · <b>7</b> in review</p>
+<p align="center"><b>10 pull requests</b> to <b>5 organisations</b> · <b>2</b> merged · <b>1</b> approved · <b>7</b> in review</p>
 
 | Project | Pull request | Status |
 |---|---|:---:|
+| <img src="https://github.com/microsoft.png?size=40" width="20" height="20" alt=""> [**microsoft/debugpy**](https://github.com/microsoft/debugpy) · ⭐ 2.5k | [Stop importing distutils, which Python 3.12 removed](https://github.com/microsoft/debugpy/pull/2112) | <img src="https://img.shields.io/badge/merged-8957e5?style=for-the-badge" alt="merged"> |
 | <img src="https://github.com/cytoscape.png?size=40" width="20" height="20" alt=""> [**cytoscape/cytoscape-web**](https://github.com/cytoscape/cytoscape-web) · ⭐ 37 | [fix(table): store Table from File values in their column's data type](https://github.com/cytoscape/cytoscape-web/pull/1037) | <img src="https://img.shields.io/badge/merged-8957e5?style=for-the-badge" alt="merged"> |
 | <img src="https://github.com/apache.png?size=40" width="20" height="20" alt=""> [**apache/airflow**](https://github.com/apache/airflow) · ⭐ 47.8k | [UI: Highlight table rows on hover](https://github.com/apache/airflow/pull/78102) | <img src="https://img.shields.io/badge/approved-2ea043?style=for-the-badge" alt="approved"> |
-| <img src="https://github.com/microsoft.png?size=40" width="20" height="20" alt=""> [**microsoft/debugpy**](https://github.com/microsoft/debugpy) · ⭐ 2.5k | [Stop importing distutils, which Python 3.12 removed](https://github.com/microsoft/debugpy/pull/2112) | <img src="https://img.shields.io/badge/approved-2ea043?style=for-the-badge" alt="approved"> |
 | <img src="https://github.com/apache.png?size=40" width="20" height="20" alt=""> [**apache/airflow**](https://github.com/apache/airflow) · ⭐ 47.8k | [Fix date range check when clearing task instances with UTC offsets](https://github.com/apache/airflow/pull/78112) | <img src="https://img.shields.io/badge/in%20review-0969da?style=for-the-badge" alt="in review"> |
 | <img src="https://github.com/apache.png?size=40" width="20" height="20" alt=""> [**apache/beam**](https://github.com/apache/beam) · ⭐ 8.7k | [Keep DoFn param positions when a default argument comes before them](https://github.com/apache/beam/pull/41949) | <img src="https://img.shields.io/badge/in%20review-0969da?style=for-the-badge" alt="in review"> |
 | <img src="https://github.com/microsoft.png?size=40" width="20" height="20" alt=""> [**microsoft/typespec**](https://github.com/microsoft/typespec) · ⭐ 6k | [\[openapi3\] Emit @example on parameters in the parameter schema](https://github.com/microsoft/typespec/pull/12747) | <img src="https://img.shields.io/badge/in%20review-0969da?style=for-the-badge" alt="in review"> |
