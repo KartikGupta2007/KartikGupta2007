@@ -24,7 +24,7 @@ CS & AI @ Scaler School of Technology · BS in Data Science @ IIT Madras · Beng
 Pull requests to other projects: merged first, then approved, then in review. Updated daily by a [GitHub Action](.github/workflows/profile.yml) that reads the GitHub API.
 
 <!-- OSS:START -->
-<p align="center"><b>10 pull requests</b> to <b>5 organisations</b> · <b>2</b> merged · <b>1</b> approved · <b>7</b> in review</p>
+<p align="center"><b>9 pull requests</b> to <b>5 organisations</b> · <b>2</b> merged · <b>1</b> approved · <b>6</b> in review</p>
 
 | Project | Pull request | Status |
 |---|---|:---:|
@@ -35,7 +35,6 @@ Pull requests to other projects: merged first, then approved, then in review. Up
 | <img src="https://github.com/apache.png?size=40" width="20" height="20" alt=""> [**apache/beam**](https://github.com/apache/beam) · ⭐ 8.7k | [Keep DoFn param positions when a default argument comes before them](https://github.com/apache/beam/pull/41949) | <img src="https://img.shields.io/badge/in%20review-0969da?style=for-the-badge" alt="in review"> |
 | <img src="https://github.com/microsoft.png?size=40" width="20" height="20" alt=""> [**microsoft/typespec**](https://github.com/microsoft/typespec) · ⭐ 6k | [\[openapi3\] Emit @example on parameters in the parameter schema](https://github.com/microsoft/typespec/pull/12747) | <img src="https://img.shields.io/badge/in%20review-0969da?style=for-the-badge" alt="in review"> |
 | <img src="https://github.com/metabrainz.png?size=40" width="20" height="20" alt=""> [**metabrainz/listenbrainz-server**](https://github.com/metabrainz/listenbrainz-server) · ⭐ 1.1k | [LB-2100: Let users choose a start and end time for file imports](https://github.com/metabrainz/listenbrainz-server/pull/4087) | <img src="https://img.shields.io/badge/in%20review-0969da?style=for-the-badge" alt="in review"> |
-| <img src="https://github.com/microsoft.png?size=40" width="20" height="20" alt=""> [**microsoft/teams.py**](https://github.com/microsoft/teams.py) · ⭐ 68 | [fix: run specific route handlers before broader ones](https://github.com/microsoft/teams.py/pull/699) | <img src="https://img.shields.io/badge/in%20review-0969da?style=for-the-badge" alt="in review"> |
 | <img src="https://github.com/cytoscape.png?size=40" width="20" height="20" alt=""> [**cytoscape/cytoscape-web**](https://github.com/cytoscape/cytoscape-web) · ⭐ 37 | [fix(table): show the columns added by Table from File in the Table Browser](https://github.com/cytoscape/cytoscape-web/pull/1040) | <img src="https://img.shields.io/badge/in%20review-0969da?style=for-the-badge" alt="in review"> |
 | <img src="https://github.com/jlab-sensing.png?size=40" width="20" height="20" alt=""> [**jlab-sensing/ENTS-backend**](https://github.com/jlab-sensing/ENTS-backend) · ⭐ 15 | [fix(backend): require auth to change cell tags](https://github.com/jlab-sensing/ENTS-backend/pull/902) | <img src="https://img.shields.io/badge/in%20review-0969da?style=for-the-badge" alt="in review"> |
 <!-- OSS:END -->
