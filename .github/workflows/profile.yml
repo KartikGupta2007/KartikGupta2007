@@ -64,6 +64,7 @@ jobs:
         run: |
           cp profile-3d-contrib/profile-night-rainbow.svg dist/contrib-3d-dark.svg
           cp profile-3d-contrib/profile-season-animate.svg dist/contrib-3d-light.svg
+          python scripts/strip_star_fork.py dist/contrib-3d-dark.svg dist/contrib-3d-light.svg
 
           fetch() {
             if curl -sfL --max-time 30 -o image.tmp "$2" && grep -q "<svg" image.tmp; then
