@@ -1,0 +1,88 @@
+name: Update profile
+
+on:
+  schedule:
+    - cron: "17 3 * * *" # daily, 08:47 IST
+  workflow_dispatch:
+  # Commits made with GITHUB_TOKEN do not trigger workflows, so the README commit below cannot loop.
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Third-party image services go down (github-readme-stats did), so the README reads copies
+      # from the output branch, and a failed download keeps yesterday's file.
+      - name: Start from the last good images
+        run: |
+          mkdir -p dist
+          if git clone --depth 1 --branch output "https://github.com/${{ github.repository }}" previous; then
+            cp previous/*.svg dist/ || true
+          fi
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Open-source table and stats card
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/update_profile.py dist
+
+      - name: Commit the README if it changed
+        run: |
+          git diff --quiet README.md && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update open-source section" README.md
+          git push
+
+      - name: Contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake.svg?palette=github-light&color_snake=#8957e5&color_dots=#ebedf0,#d8c8fb,#b392f0,#8957e5,#5a32a3
+            dist/snake-dark.svg?palette=github-dark&color_snake=#ff79c6&color_dots=#161b22,#3c1e70,#6e40c9,#a371f7,#d2a8ff
+
+      - name: 3D contribution calendar
+        uses: yoshi389111/github-profile-3d-contrib@v0.9.3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+
+      - name: Collect the calendar and third-party images
+        run: |
+          cp profile-3d-contrib/profile-night-rainbow.svg dist/contrib-3d-dark.svg
+          cp profile-3d-contrib/profile-season-animate.svg dist/contrib-3d-light.svg
+
+          fetch() {
+            if curl -sfL --max-time 30 -o image.tmp "$2" && grep -q "<svg" image.tmp; then
+              mv image.tmp "dist/$1"
+            else
+              echo "::warning::Could not refresh $1, keeping the previous copy"
+            fi
+          }
+          colours="0:8957e5,50:d946ef,100:0969da"
+          fetch banner.svg "https://capsule-render.vercel.app/api?type=waving&color=${colours}&height=190&section=header&text=Kartik%20Gupta&fontSize=60&fontColor=ffffff&fontAlignY=36&animation=fadeIn&desc=AI%20Engineer%20%C2%B7%20Full-Stack%20%C2%B7%20Open%20Source&descSize=20&descAlignY=60"
+          fetch footer.svg "https://capsule-render.vercel.app/api?type=waving&color=${colours}&height=110&section=footer"
+          fetch typing.svg "https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=900&color=A371F7&center=true&vCenter=true&width=640&lines=AI+Engineer+%26+Full-Stack+Developer;RAG+systems+that+cite+their+sources;Pull+requests+to+Apache%2C+Microsoft+%26+MetaBrainz;Open+to+SDE+%26+AI-engineering+internships"
+          fetch skills.svg "https://skillicons.dev/icons?i=java,py,ts,js,html,css,react,nextjs,nodejs,express,fastapi,pytorch,postgres,mongodb,docker,git,linux,vercel&perline=9"
+
+      - name: Publish to the output branch
+        uses: crazy-max/ghaction-github-pages@v5
+        with:
+          target_branch: output
+          build_dir: dist
+          commit_message: Update profile images
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
