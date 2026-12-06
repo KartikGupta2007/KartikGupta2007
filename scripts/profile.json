@@ -43,6 +43,12 @@
       "note": "NexusAI 200+ · Lenny 371 · Bolo 167"
     }
   ],
+  "packages": [
+    {
+      "name": "aurafarm",
+      "command": "npx aurafarm"
+    }
+  ],
   "systems": [
     {
       "repo": "BoloRegister",

@@ -14,6 +14,10 @@
 </p>
 <!-- OSS:END -->
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/h-shipped-dark.svg"><img alt="shipped: packages on npm" src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/h-shipped-light.svg" width="100%"></picture>
+
+<a href="https://www.npmjs.com/package/aurafarm"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/pkg-aurafarm-dark.svg"><img alt="aurafarm on npm, with its download count, refreshed daily" src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/pkg-aurafarm-light.svg" width="100%"></picture></a>
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/h-systems-dark.svg"><img alt="systems: architecture of my projects" src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/h-systems-light.svg" width="100%"></picture>
 
 <a href="https://github.com/KartikGupta2007/BoloRegister/blob/main/architecture.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/sys-BoloRegister-dark.svg"><img alt="Architecture of BoloRegister: 206 req/s at 200 users, p99 under 10 ms, 0 errors (load test); a retried save never duplicates: client UUID + INSERT OR IGNORE; visits wait in the phone&#x27;s queue through 5xx and lost network" src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/sys-BoloRegister-light.svg" width="100%"></picture></a>

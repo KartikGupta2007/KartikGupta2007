@@ -15,7 +15,7 @@ import os
 import re
 import sys
 import urllib.request
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
 
@@ -107,7 +107,7 @@ def status_counts(prs: list[dict]) -> dict:
     return {key: sum(pr["status"] == key for pr in prs) for key in STATUS_RANK}
 
 
-def about(data: dict, prs: list[dict], now: datetime) -> dict:
+def about(data: dict, prs: list[dict], packages: list[dict], now: datetime) -> dict:
     counts = status_counts(prs)
     me = CONFIG["about"]
     newest = max(prs, key=lambda pr: pr["createdAt"], default=None)
@@ -117,10 +117,32 @@ def about(data: dict, prs: list[dict], now: datetime) -> dict:
     info["orgs"] = list(dict.fromkeys(pr["repository"]["owner"]["login"] for pr in prs))
     if newest:
         info["latest_pr"] = f"{newest['repository']['nameWithOwner']}#{newest['number']}"
+    if packages:
+        info["npm_downloads"] = {pkg["name"]: pkg["total"] for pkg in packages}
     info.update({key: value for key, value in me.items() if key not in info})
     info["public_repos"] = data["user"]["repositories"]["totalCount"]
     info["updated_at"] = now.strftime("%Y-%m-%dT%H:%MZ")
     return info
+
+
+def get_json(url: str) -> dict:
+    with urllib.request.urlopen(url, timeout=30) as response:
+        return json.load(response)
+
+
+def npm(package: str, today: date) -> dict:
+    """Version, description and daily downloads since the first publish (npm's counts lag a day)."""
+    meta = get_json(f"https://registry.npmjs.org/{package}")
+    start, end = date.fromisoformat(meta["time"]["created"][:10]), today - timedelta(days=1)
+    daily: list[tuple[str, int]] = []
+    while start <= end:  # the range API serves at most 18 months per call
+        stop = min(start + timedelta(days=500), end)
+        rows = get_json(f"https://api.npmjs.org/downloads/range/{start}:{stop}/{package}")["downloads"]
+        daily += [(row["day"], row["downloads"]) for row in rows]
+        start = stop + timedelta(days=1)
+    return {"name": package, "version": meta["dist-tags"]["latest"], "description": meta.get("description", ""),
+            "created": meta["time"]["created"][:10], "daily": daily, "total": sum(n for _, n in daily),
+            "last_week": sum(n for _, n in daily[-7:])}
 
 
 # ---------------------------------------------------------------- svg helpers
@@ -406,6 +428,41 @@ def pr_card_svg(pr: dict, t: dict) -> str:
     return svg(width, height, f"{status}: {repo['nameWithOwner']}#{pr['number']} {pr['title']}", "".join(body))
 
 
+# ---------------------------------------------------------------- shipped: npm packages
+
+def package_svg(pkg: dict, command: str, t: dict) -> str:
+    width, height, bars_top, bars_h = 860, 196, 112, 38
+    body = [
+        frame(width, height, t),
+        '<rect x="24" y="20" width="38" height="20" rx="4" fill="#cb3837"/>',
+        text(43, 34.5, "npm", 11, "#ffffff", "middle", 700),
+        text(74, 36, pkg["name"], 18, t["text"], weight=700),
+        text(74 + width_of(pkg["name"], 18) + 10, 36, f"v{pkg['version']}", 12, t["muted"]),
+        text(width - 24, 46, f"{pkg['total']:,}", 30, t["text"], "end", 700),
+        text(width - 24, 66, "npm downloads, all time", 11, t["muted"], "end"),
+        text(width - 24, 84, f"{pkg['last_week']:,} in the last 7 days", 11, t["green"] if pkg["last_week"] else t["faint"], "end"),
+    ]
+    for i, line in enumerate(wrap(pkg["description"], int(560 / (11.5 * CHAR)), 3)):
+        body.append(text(24, 62 + i * 16, line, 11.5, t["muted"]))
+    window = 30  # the last 30 days, empty before the first publish
+    days = ([("", None)] * window + pkg["daily"])[-window:]
+    peak, slot = max((n for _, n in days if n), default=0) or 1, (width - 48) / window
+    for i, (day, n) in enumerate(days):
+        x = 24 + i * slot
+        if n is None:
+            body.append(f'<rect x="{x + 1:.1f}" y="{bars_top + bars_h - 1}" width="{slot - 2:.1f}" height="1" fill="{t["line"]}"/>')
+            continue
+        h = max(2, n / peak * bars_h)
+        body.append(f'<rect x="{x + 1:.1f}" y="{bars_top + bars_h - h:.1f}" width="{slot - 2:.1f}" height="{h:.1f}" rx="2" '
+                    f'fill="{t["accent"]}"><title>{n:,} on {day}</title></rect>')
+    body.append(f'<text x="24" y="{height - 18}" font-size="12.5" fill="{t["pink"]}">$ <tspan fill="{t["text"]}">'
+                f"{esc(command)}</tspan></text>")
+    body.append(text(width - 24, height - 18, f"daily downloads, last 30 days · published {pkg['created']}", 10.5,
+                     t["muted"], "end"))
+    label = f"{pkg['name']} on npm: {pkg['total']:,} downloads, {pkg['last_week']:,} in the last 7 days. {pkg['description']}"
+    return svg(width, height, label, "".join(body))
+
+
 # ---------------------------------------------------------------- systems: architecture diagrams
 
 NODE_H = 46
@@ -573,6 +630,7 @@ def update_readme(block: str) -> bool:
 
 HEADERS = {
     "upstream": ("upstream", "pull requests to other projects, read as a partitioned log"),
+    "shipped": ("shipped", "packages on npm, downloads refreshed daily"),
     "systems": ("systems", "architecture of my projects, from their design docs"),
     "design": ("system design", "what I studied, and where I used it"),
     "reach": ("reach me", "open to backend and SDE internships"),
@@ -590,7 +648,8 @@ def main() -> None:
     data = fetch(token)
     prs = upstream(data["search"]["nodes"])
     calendar = data["user"]["contributionsCollection"]["contributionCalendar"]
-    info = about(data, prs, now)
+    packages = [npm(pkg["name"], now.date()) for pkg in CONFIG["packages"]]
+    info = about(data, prs, packages, now)
     (out / "kartik.json").write_text(json.dumps(info, ensure_ascii=False, indent=2) + "\n")
     for name, t in THEMES.items():
         images = {
@@ -602,6 +661,7 @@ def main() -> None:
             **{f"sys-{s['repo']}": system_svg(s, repo, now, t) for s, repo in zip(CONFIG["systems"], data["systems"])},
             **{f"link-{link['id']}": link_svg(link, t) for link in CONFIG["links"]},
             "concepts": concepts_svg(t),
+            **{f"pkg-{pkg['name']}": package_svg(pkg, cfg["command"], t) for pkg, cfg in zip(packages, CONFIG["packages"])},
         }
         for image, content in images.items():
             (out / f"{image}-{name}.svg").write_text(content)
