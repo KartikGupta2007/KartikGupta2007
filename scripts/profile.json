@@ -341,116 +341,6 @@
         "locked-down box (4 CPUs, 6 GB, no network): 0.5 s per forecast, ~210 MB",
         "zero shock is bit-identical to no shock in 47 of 47 windows"
       ]
-    },
-    {
-      "repo": "The-Lenny-Growth-Assistant",
-      "title": "The Lenny Growth Assistant",
-      "tag": "grounded assistant over 300+ podcast transcripts",
-      "link": "https://github.com/KartikGupta2007/The-Lenny-Growth-Assistant#architecture-at-a-glance",
-      "height": 366,
-      "nodes": [
-        {
-          "id": "web",
-          "kind": "client",
-          "x": 20,
-          "y": 140,
-          "w": 160,
-          "label": "React + Vite",
-          "sub": "JSON only"
-        },
-        {
-          "id": "api",
-          "kind": "service",
-          "x": 220,
-          "y": 140,
-          "w": 164,
-          "label": "FastAPI",
-          "sub": "validation · sessions"
-        },
-        {
-          "id": "agent",
-          "kind": "service",
-          "x": 424,
-          "y": 140,
-          "w": 172,
-          "label": "Agent router",
-          "sub": "RAG tool · skills"
-        },
-        {
-          "id": "model",
-          "kind": "external",
-          "x": 640,
-          "y": 56,
-          "w": 200,
-          "label": "Model provider",
-          "sub": "Ollama | Claude"
-        },
-        {
-          "id": "retr",
-          "kind": "service",
-          "x": 640,
-          "y": 140,
-          "w": 200,
-          "label": "Retrieval",
-          "sub": "HNSW · 0.45 cutoff"
-        },
-        {
-          "id": "pg",
-          "kind": "store",
-          "x": 640,
-          "y": 232,
-          "w": 200,
-          "label": "PostgreSQL + pgvector",
-          "sub": "9,800+ chunks"
-        },
-        {
-          "id": "ingest",
-          "kind": "job",
-          "x": 330,
-          "y": 232,
-          "w": 230,
-          "label": "Ingestion CLI (offline)",
-          "sub": "incremental · sha256 per file"
-        }
-      ],
-      "edges": [
-        {
-          "from": "web",
-          "to": "api",
-          "flow": true
-        },
-        {
-          "from": "api",
-          "to": "agent",
-          "flow": true
-        },
-        {
-          "from": "agent",
-          "to": "model",
-          "flow": true
-        },
-        {
-          "from": "agent",
-          "to": "retr",
-          "flow": true
-        },
-        {
-          "from": "retr",
-          "to": "pg",
-          "flow": true
-        },
-        {
-          "from": "ingest",
-          "to": "pg",
-          "label": "never per request",
-          "dashed": true
-        }
-      ],
-      "facts": [
-        "off-corpus questions are refused before the LLM runs",
-        "offline ingestion re-chunks only files whose sha256 changed",
-        "371 tests, all passing"
-      ]
     }
   ],
   "links": [
@@ -476,7 +366,6 @@
     }
   ],
   "concepts": {
-    "source": "System Design Cohort · Chai aur Code",
     "groups": [
       {
         "title": "infrastructure",
@@ -570,7 +459,7 @@
         "items": [
           [
             "RAG pipelines",
-            "NexusAI, Lenny"
+            "NexusAI"
           ],
           [
             "large-context strategies",

@@ -494,9 +494,7 @@ def concepts_svg(t: dict) -> str:
     height = top + sum(row_h) + gap * (len(rows) - 1) + 40
     body = [
         frame(width, height, t),
-        f'<text x="24" y="32" font-size="13" fill="{t["pink"]}" xml:space="preserve">$ <tspan fill="{t["text"]}">'
-        'tree ~/system-design</tspan>'
-        f'<tspan fill="{t["faint"]}">   # {esc(concepts["source"])}</tspan></text>',
+        f'<text x="24" y="32" font-size="13" fill="{t["pink"]}">$ <tspan fill="{t["text"]}">tree ~/system-design</tspan></text>',
         text(24, 54, "concepts I studied; the tag says where I used one", 11, t["muted"]),
     ]
     y = top
@@ -517,7 +515,7 @@ def concepts_svg(t: dict) -> str:
     used = sum(len(item) > 1 for g in groups for item in g["items"])
     total = sum(len(g["items"]) for g in groups)
     body.append(text(24, height - 16, f"{total} concepts · {used} used in my projects or upstream work", 10.5, t["muted"]))
-    label = f"System design concepts from the {concepts['source']}: " + "; ".join(
+    label = "System design concepts: " + "; ".join(
         f"{g['title']}: " + ", ".join(item[0] + (f" (used in {item[1]})" if len(item) > 1 else "") for item in g["items"])
         for g in groups)
     return svg(width, height, label, "".join(body))
