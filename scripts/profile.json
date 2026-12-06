@@ -1,0 +1,622 @@
+{
+  "about": {
+    "name": "Kartik Gupta",
+    "role": "Backend engineer",
+    "focus": [
+      "distributed systems",
+      "system design",
+      "APIs and databases",
+      "data pipelines"
+    ],
+    "based_in": "Bengaluru, India",
+    "stack": [
+      "Python",
+      "TypeScript",
+      "Java",
+      "FastAPI",
+      "Express",
+      "PostgreSQL",
+      "pgvector",
+      "SQLite",
+      "Docker"
+    ],
+    "studying": [
+      "BS Data Science · IIT Madras",
+      "CS & AI program · Scaler School of Technology"
+    ],
+    "completed": [
+      "System Design Cohort · Chai aur Code (2026)"
+    ],
+    "dsa": "400+ problems · Codeforces + LeetCode",
+    "open_to": "backend and SDE internships",
+    "contact": "kartikgupta1712@gmail.com"
+  },
+  "metrics": [
+    {
+      "label": "load test · BoloRegister",
+      "value": "206 req/s",
+      "note": "200 users · p99 < 10 ms · 0 errors"
+    },
+    {
+      "label": "automated tests",
+      "value": "700+",
+      "note": "NexusAI 200+ · Lenny 371 · Bolo 167"
+    }
+  ],
+  "systems": [
+    {
+      "repo": "BoloRegister",
+      "tag": "offline-first register for health workers",
+      "link": "https://github.com/KartikGupta2007/BoloRegister/blob/main/architecture.md",
+      "height": 352,
+      "nodes": [
+        {
+          "id": "phone",
+          "kind": "client",
+          "x": 20,
+          "y": 140,
+          "w": 196,
+          "label": "Worker phone · PWA",
+          "sub": "browser speech · offline queue"
+        },
+        {
+          "id": "api",
+          "kind": "service",
+          "x": 270,
+          "y": 140,
+          "w": 180,
+          "label": "FastAPI · uvicorn ×4",
+          "sub": "stateless · sessions in DB"
+        },
+        {
+          "id": "extract",
+          "kind": "service",
+          "x": 504,
+          "y": 64,
+          "w": 170,
+          "label": "Extractor",
+          "sub": "rule parser, no key"
+        },
+        {
+          "id": "llm",
+          "kind": "external",
+          "x": 714,
+          "y": 64,
+          "w": 126,
+          "label": "Claude",
+          "sub": "optional"
+        },
+        {
+          "id": "risk",
+          "kind": "service",
+          "x": 504,
+          "y": 140,
+          "w": 170,
+          "label": "Risk rules",
+          "sub": "MoHFW · MoWCD · WHO"
+        },
+        {
+          "id": "db",
+          "kind": "store",
+          "x": 504,
+          "y": 216,
+          "w": 170,
+          "label": "SQLite (WAL)",
+          "sub": "INSERT OR IGNORE"
+        }
+      ],
+      "edges": [
+        {
+          "from": "phone",
+          "to": "api",
+          "label": "POST /api/visits",
+          "flow": true
+        },
+        {
+          "from": "api",
+          "to": "extract",
+          "flow": true
+        },
+        {
+          "from": "api",
+          "to": "risk",
+          "flow": true
+        },
+        {
+          "from": "api",
+          "to": "db",
+          "flow": true
+        },
+        {
+          "from": "extract",
+          "to": "llm",
+          "dashed": true
+        }
+      ],
+      "facts": [
+        "206 req/s at 200 users, p99 under 10 ms, 0 errors (load test)",
+        "a retried save never duplicates: client UUID + INSERT OR IGNORE",
+        "visits wait in the phone's queue through 5xx and lost network"
+      ]
+    },
+    {
+      "repo": "NexusAI",
+      "tag": "answer engine with memory",
+      "link": "https://github.com/KartikGupta2007/NexusAI#architecture",
+      "height": 390,
+      "nodes": [
+        {
+          "id": "web",
+          "kind": "client",
+          "x": 20,
+          "y": 152,
+          "w": 180,
+          "label": "React SPA",
+          "sub": "talks only to /api/v1"
+        },
+        {
+          "id": "api",
+          "kind": "service",
+          "x": 262,
+          "y": 152,
+          "w": 236,
+          "label": "Express 5 API",
+          "sub": "route→controller→service→repo"
+        },
+        {
+          "id": "auth",
+          "kind": "external",
+          "x": 580,
+          "y": 48,
+          "w": 200,
+          "label": "Neon Auth",
+          "sub": "Google OAuth · JWKS"
+        },
+        {
+          "id": "pg",
+          "kind": "store",
+          "x": 580,
+          "y": 100,
+          "w": 200,
+          "label": "Postgres + pgvector",
+          "sub": "owner in every WHERE"
+        },
+        {
+          "id": "bge",
+          "kind": "service",
+          "x": 580,
+          "y": 152,
+          "w": 200,
+          "label": "BGE-M3 embeddings",
+          "sub": "in-process · 1024-d"
+        },
+        {
+          "id": "tavily",
+          "kind": "external",
+          "x": 580,
+          "y": 204,
+          "w": 200,
+          "label": "Tavily",
+          "sub": "web search"
+        },
+        {
+          "id": "claude",
+          "kind": "external",
+          "x": 580,
+          "y": 256,
+          "w": 200,
+          "label": "Claude",
+          "sub": "schema-checked stream"
+        }
+      ],
+      "edges": [
+        {
+          "from": "web",
+          "to": "api",
+          "label": "HTTPS + SSE",
+          "flow": true
+        },
+        {
+          "from": "api",
+          "to": "auth"
+        },
+        {
+          "from": "api",
+          "to": "pg",
+          "flow": true
+        },
+        {
+          "from": "api",
+          "to": "bge"
+        },
+        {
+          "from": "api",
+          "to": "tavily",
+          "flow": true
+        },
+        {
+          "from": "api",
+          "to": "claude",
+          "flow": true
+        }
+      ],
+      "facts": [
+        "credits charged before the first SSE byte, so an empty balance is a real 402",
+        "every SQL read is owner-scoped: an IDOR needs a SQL bug, not a missing check",
+        "memory retrieval and web search run in parallel before Claude answers"
+      ]
+    },
+    {
+      "repo": "Multiverse-for-Monsoon",
+      "title": "Multiverse of Monsoon",
+      "tag": "team of 4 · causal weather digital twin",
+      "link": "https://github.com/KartikGupta2007/Multiverse-for-Monsoon/blob/main/HLD.md",
+      "height": 342,
+      "nodes": [
+        {
+          "id": "dash",
+          "kind": "client",
+          "x": 20,
+          "y": 150,
+          "w": 180,
+          "label": "Dashboard",
+          "sub": "Svelte + three.js"
+        },
+        {
+          "id": "api",
+          "kind": "service",
+          "x": 252,
+          "y": 150,
+          "w": 180,
+          "label": "serve.py",
+          "sub": "POST /simulate"
+        },
+        {
+          "id": "train",
+          "kind": "job",
+          "x": 484,
+          "y": 56,
+          "w": 180,
+          "label": "Training (offline)",
+          "sub": "17 years of daily data"
+        },
+        {
+          "id": "model",
+          "kind": "service",
+          "x": 484,
+          "y": 150,
+          "w": 180,
+          "label": "CNN ensemble ×3",
+          "sub": "weights in git · 7.9 MB"
+        },
+        {
+          "id": "prime",
+          "kind": "service",
+          "x": 712,
+          "y": 104,
+          "w": 128,
+          "label": "Prime",
+          "sub": "forecast"
+        },
+        {
+          "id": "multi",
+          "kind": "service",
+          "x": 712,
+          "y": 196,
+          "w": 128,
+          "label": "Multiverse",
+          "sub": "with a shock"
+        }
+      ],
+      "edges": [
+        {
+          "from": "dash",
+          "to": "api",
+          "label": "HTTP only",
+          "flow": true
+        },
+        {
+          "from": "api",
+          "to": "model",
+          "flow": true
+        },
+        {
+          "from": "train",
+          "to": "model",
+          "dashed": true
+        },
+        {
+          "from": "model",
+          "to": "prime",
+          "flow": true
+        },
+        {
+          "from": "model",
+          "to": "multi",
+          "flow": true
+        }
+      ],
+      "facts": [
+        "10-day forecast in 0.1–0.15 s on a laptop CPU",
+        "locked-down box (4 CPUs, 6 GB, no network): 0.5 s per forecast, ~210 MB",
+        "zero shock is bit-identical to no shock in 47 of 47 windows"
+      ]
+    },
+    {
+      "repo": "The-Lenny-Growth-Assistant",
+      "title": "The Lenny Growth Assistant",
+      "tag": "grounded assistant over 300+ podcast transcripts",
+      "link": "https://github.com/KartikGupta2007/The-Lenny-Growth-Assistant#architecture-at-a-glance",
+      "height": 366,
+      "nodes": [
+        {
+          "id": "web",
+          "kind": "client",
+          "x": 20,
+          "y": 140,
+          "w": 160,
+          "label": "React + Vite",
+          "sub": "JSON only"
+        },
+        {
+          "id": "api",
+          "kind": "service",
+          "x": 220,
+          "y": 140,
+          "w": 164,
+          "label": "FastAPI",
+          "sub": "validation · sessions"
+        },
+        {
+          "id": "agent",
+          "kind": "service",
+          "x": 424,
+          "y": 140,
+          "w": 172,
+          "label": "Agent router",
+          "sub": "RAG tool · skills"
+        },
+        {
+          "id": "model",
+          "kind": "external",
+          "x": 640,
+          "y": 56,
+          "w": 200,
+          "label": "Model provider",
+          "sub": "Ollama | Claude"
+        },
+        {
+          "id": "retr",
+          "kind": "service",
+          "x": 640,
+          "y": 140,
+          "w": 200,
+          "label": "Retrieval",
+          "sub": "HNSW · 0.45 cutoff"
+        },
+        {
+          "id": "pg",
+          "kind": "store",
+          "x": 640,
+          "y": 232,
+          "w": 200,
+          "label": "PostgreSQL + pgvector",
+          "sub": "9,800+ chunks"
+        },
+        {
+          "id": "ingest",
+          "kind": "job",
+          "x": 330,
+          "y": 232,
+          "w": 230,
+          "label": "Ingestion CLI (offline)",
+          "sub": "incremental · sha256 per file"
+        }
+      ],
+      "edges": [
+        {
+          "from": "web",
+          "to": "api",
+          "flow": true
+        },
+        {
+          "from": "api",
+          "to": "agent",
+          "flow": true
+        },
+        {
+          "from": "agent",
+          "to": "model",
+          "flow": true
+        },
+        {
+          "from": "agent",
+          "to": "retr",
+          "flow": true
+        },
+        {
+          "from": "retr",
+          "to": "pg",
+          "flow": true
+        },
+        {
+          "from": "ingest",
+          "to": "pg",
+          "label": "never per request",
+          "dashed": true
+        }
+      ],
+      "facts": [
+        "off-corpus questions are refused before the LLM runs",
+        "offline ingestion re-chunks only files whose sha256 changed",
+        "371 tests, all passing"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "site",
+      "label": "kartik.is-a.dev",
+      "url": "https://kartik.is-a.dev"
+    },
+    {
+      "id": "linkedin",
+      "label": "linkedin",
+      "url": "https://linkedin.com/in/kartikgupta-techy"
+    },
+    {
+      "id": "x",
+      "label": "x.com/Kartik__Dev",
+      "url": "https://x.com/Kartik__Dev"
+    },
+    {
+      "id": "mail",
+      "label": "kartikgupta1712@gmail.com",
+      "url": "mailto:kartikgupta1712@gmail.com"
+    }
+  ],
+  "concepts": {
+    "source": "System Design Cohort · Chai aur Code",
+    "groups": [
+      {
+        "title": "infrastructure",
+        "items": [
+          [
+            "cloud: AWS, DigitalOcean"
+          ],
+          [
+            "CDNs"
+          ],
+          [
+            "load balancers"
+          ],
+          [
+            "CPU + memory, and their cost"
+          ],
+          [
+            "VPCs, public vs private IPs"
+          ],
+          [
+            "DDoS"
+          ],
+          [
+            "scale out vs scale in"
+          ]
+        ]
+      },
+      {
+        "title": "databases",
+        "items": [
+          [
+            "why a database, not files"
+          ],
+          [
+            "relational vs non-relational"
+          ],
+          [
+            "key-value stores"
+          ],
+          [
+            "choosing a database",
+            "BoloRegister"
+          ],
+          [
+            "real-time databases"
+          ]
+        ]
+      },
+      {
+        "title": "cloud native · AWS",
+        "items": [
+          [
+            "EC2, ECS, Lambda"
+          ],
+          [
+            "RDS, DynamoDB, Aurora"
+          ],
+          [
+            "API Gateway + load balancers"
+          ],
+          [
+            "S3 + CloudFront"
+          ],
+          [
+            "CloudWatch"
+          ]
+        ]
+      },
+      {
+        "title": "real-time systems",
+        "items": [
+          [
+            "TCP vs UDP (WebRTC on UDP)"
+          ],
+          [
+            "WebRTC vs sockets"
+          ],
+          [
+            "P2P vs MCU vs SFU"
+          ],
+          [
+            "SFU design: mediasoup"
+          ],
+          [
+            "live streaming: RTMP, FFmpeg"
+          ]
+        ]
+      },
+      {
+        "title": "AI-powered systems",
+        "items": [
+          [
+            "RAG pipelines",
+            "NexusAI, Lenny"
+          ],
+          [
+            "large-context strategies",
+            "NexusAI"
+          ],
+          [
+            "vector DB beside app DB",
+            "NexusAI"
+          ],
+          [
+            "workflow engines",
+            "Airflow PRs"
+          ],
+          [
+            "voice AI",
+            "BoloRegister"
+          ]
+        ]
+      },
+      {
+        "title": "interview classics",
+        "items": [
+          [
+            "authz: Google Zanzibar"
+          ],
+          [
+            "rate limiter",
+            "NexusAI"
+          ],
+          [
+            "consistent hashing"
+          ],
+          [
+            "key-value store"
+          ],
+          [
+            "URL shortener"
+          ],
+          [
+            "YouTube, Netflix, Hotstar"
+          ],
+          [
+            "hotel double-booking"
+          ]
+        ]
+      }
+    ]
+  }
+}

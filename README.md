@@ -1,109 +1,53 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/banner.svg" width="100%" alt="Kartik Gupta" />
-</p>
+<a href="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/kartik.json"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/hero-dark.svg"><img alt="Kartik Gupta, backend engineer: distributed systems, system design, APIs and databases, data pipelines. A JSON card with live pull request counts, rebuilt daily." src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/hero-light.svg" width="100%"></picture></a>
 
-<div align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/metrics-dark.svg"><img alt="Contributions in the last 52 weeks, upstream pull requests by state, the BoloRegister load test and test counts" src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/metrics-light.svg" width="100%"></picture>
 
-<img src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/typing.svg" alt="AI Engineer and Full-Stack Developer" />
-
-**AI Engineer & Full-Stack Developer.** I build retrieval-grounded AI products end to end, from pgvector schemas and streaming APIs to the React UI on top.
-
-CS & AI @ Scaler School of Technology · BS in Data Science @ IIT Madras · Bengaluru, India
-
-[![Portfolio](https://img.shields.io/badge/Portfolio-kartik.is--a.dev-111111?style=for-the-badge&logo=googlechrome&logoColor=white)](https://kartik.is-a.dev)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/kartikgupta-techy)
-[![X](https://img.shields.io/badge/X-Follow-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/Kartik__Dev)
-[![Email](https://img.shields.io/badge/Email-Say_hi-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:kartikgupta1712@gmail.com)
-
-</div>
-
----
-
-## 🌍 Open source
-
-Pull requests to other projects: merged first, then approved, then in review. Updated daily by a [GitHub Action](.github/workflows/profile.yml) that reads the GitHub API.
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/h-upstream-dark.svg"><img alt="upstream: pull requests to other projects" src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/h-upstream-light.svg" width="100%"></picture>
 
 <!-- OSS:START -->
-<p align="center"><b>14 pull requests</b> to <b>6 organisations</b> · <b>2</b> merged · <b>1</b> approved · <b>11</b> in review</p>
+<a href="https://github.com/search?q=is%3Apr+author%3AKartikGupta2007+-user%3AKartikGupta2007&type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/upstream-log-dark.svg"><img alt="14 upstream pull requests: 2 merged, 1 approved, 11 in review" src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/upstream-log-light.svg" width="100%"></picture></a>
 
-| Project | Pull request | Status |
-|---|---|:---:|
-| <img src="https://github.com/microsoft.png?size=40" width="20" height="20" alt=""> [**microsoft/debugpy**](https://github.com/microsoft/debugpy) · ⭐ 2.5k | [Stop importing distutils, which Python 3.12 removed](https://github.com/microsoft/debugpy/pull/2112) | <img src="https://img.shields.io/badge/merged-8957e5?style=for-the-badge" alt="merged"> |
-| <img src="https://github.com/cytoscape.png?size=40" width="20" height="20" alt=""> [**cytoscape/cytoscape-web**](https://github.com/cytoscape/cytoscape-web) · ⭐ 37 | [fix(table): store Table from File values in their column's data type](https://github.com/cytoscape/cytoscape-web/pull/1037) | <img src="https://img.shields.io/badge/merged-8957e5?style=for-the-badge" alt="merged"> |
-| <img src="https://github.com/apache.png?size=40" width="20" height="20" alt=""> [**apache/airflow**](https://github.com/apache/airflow) · ⭐ 47.9k | [UI: Highlight table rows on hover](https://github.com/apache/airflow/pull/78102) | <img src="https://img.shields.io/badge/approved-2ea043?style=for-the-badge" alt="approved"> |
-| <img src="https://github.com/apache.png?size=40" width="20" height="20" alt=""> [**apache/airflow**](https://github.com/apache/airflow) · ⭐ 47.9k | [Fix date range check when clearing task instances with UTC offsets](https://github.com/apache/airflow/pull/78112) | <img src="https://img.shields.io/badge/in%20review-0969da?style=for-the-badge" alt="in review"> |
-| <img src="https://github.com/apache.png?size=40" width="20" height="20" alt=""> [**apache/beam**](https://github.com/apache/beam) · ⭐ 8.7k | [Keep DoFn param positions when a default argument comes before them](https://github.com/apache/beam/pull/41949) | <img src="https://img.shields.io/badge/in%20review-0969da?style=for-the-badge" alt="in review"> |
-| <img src="https://github.com/microsoft.png?size=40" width="20" height="20" alt=""> [**microsoft/typespec**](https://github.com/microsoft/typespec) · ⭐ 6k | [\[openapi3\] Emit @example on parameters in the parameter schema](https://github.com/microsoft/typespec/pull/12747) | <img src="https://img.shields.io/badge/in%20review-0969da?style=for-the-badge" alt="in review"> |
-| <img src="https://github.com/microsoft.png?size=40" width="20" height="20" alt=""> [**microsoft/FLAML**](https://github.com/microsoft/FLAML) · ⭐ 4.4k | [fix: quniform/qloguniform never sample a float upper bound that is a multiple of q](https://github.com/microsoft/FLAML/pull/1699) | <img src="https://img.shields.io/badge/in%20review-0969da?style=for-the-badge" alt="in review"> |
-| <img src="https://github.com/microsoft.png?size=40" width="20" height="20" alt=""> [**microsoft/debugpy**](https://github.com/microsoft/debugpy) · ⭐ 2.5k | [Exit with code 1 when a subprocess module is not found](https://github.com/microsoft/debugpy/pull/2115) | <img src="https://img.shields.io/badge/in%20review-0969da?style=for-the-badge" alt="in review"> |
-| <img src="https://github.com/microsoft.png?size=40" width="20" height="20" alt=""> [**microsoft/debugpy**](https://github.com/microsoft/debugpy) · ⭐ 2.5k | [Support using IORedirector as a context manager](https://github.com/microsoft/debugpy/pull/2114) | <img src="https://img.shields.io/badge/in%20review-0969da?style=for-the-badge" alt="in review"> |
-| <img src="https://github.com/metabrainz.png?size=40" width="20" height="20" alt=""> [**metabrainz/listenbrainz-server**](https://github.com/metabrainz/listenbrainz-server) · ⭐ 1.1k | [LB-2100: Let users choose a start and end time for file imports](https://github.com/metabrainz/listenbrainz-server/pull/4087) | <img src="https://img.shields.io/badge/in%20review-0969da?style=for-the-badge" alt="in review"> |
-| <img src="https://github.com/scikit-hep.png?size=40" width="20" height="20" alt=""> [**scikit-hep/uproot**](https://github.com/scikit-hep/uproot) · ⭐ 274 | [fix: keep credentials on their origin when following HTTP redirects](https://github.com/scikit-hep/uproot/pull/1862) | <img src="https://img.shields.io/badge/in%20review-0969da?style=for-the-badge" alt="in review"> |
-| <img src="https://github.com/cytoscape.png?size=40" width="20" height="20" alt=""> [**cytoscape/cytoscape-web**](https://github.com/cytoscape/cytoscape-web) · ⭐ 37 | [fix(merge): keep the existing list when the incoming list is empty (#1044)](https://github.com/cytoscape/cytoscape-web/pull/1045) | <img src="https://img.shields.io/badge/in%20review-0969da?style=for-the-badge" alt="in review"> |
-| <img src="https://github.com/microsoft.png?size=40" width="20" height="20" alt=""> [**microsoft/kiota-python**](https://github.com/microsoft/kiota-python) · ⭐ 31 | [fix(form): raise for nested objects instead of writing them into the parent body](https://github.com/microsoft/kiota-python/pull/947) | <img src="https://img.shields.io/badge/in%20review-0969da?style=for-the-badge" alt="in review"> |
-| <img src="https://github.com/jlab-sensing.png?size=40" width="20" height="20" alt=""> [**jlab-sensing/ENTS-backend**](https://github.com/jlab-sensing/ENTS-backend) · ⭐ 15 | [fix(backend): require auth to change cell tags](https://github.com/jlab-sensing/ENTS-backend/pull/902) | <img src="https://img.shields.io/badge/in%20review-0969da?style=for-the-badge" alt="in review"> |
+<p>
+<a href="https://github.com/microsoft/debugpy/pull/2112"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/pr-microsoft-debugpy-2112-dark.svg"><img alt="merged: microsoft/debugpy#2112 Stop importing distutils, which Python 3.12 removed" src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/pr-microsoft-debugpy-2112-light.svg" width="49%"></picture></a>
+<a href="https://github.com/cytoscape/cytoscape-web/pull/1037"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/pr-cytoscape-cytoscape-web-1037-dark.svg"><img alt="merged: cytoscape/cytoscape-web#1037 fix(table): store Table from File values in their column&#x27;s data type" src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/pr-cytoscape-cytoscape-web-1037-light.svg" width="49%"></picture></a>
+<a href="https://github.com/apache/airflow/pull/78102"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/pr-apache-airflow-78102-dark.svg"><img alt="approved: apache/airflow#78102 UI: Highlight table rows on hover" src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/pr-apache-airflow-78102-light.svg" width="49%"></picture></a>
+</p>
 <!-- OSS:END -->
 
-## 📊 By the numbers
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/h-systems-dark.svg"><img alt="systems: architecture of my projects" src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/h-systems-light.svg" width="100%"></picture>
 
-| | |
-|---|---|
-| **570+ automated tests** | 200+ in NexusAI · 370+ in The Lenny Growth Assistant |
-| **400+ DSA problems** | 200+ on Codeforces · 200+ on LeetCode |
-| **🥈 Runner-up** | Scaler AI & RL Hackathon |
-| **9.00 / 10 CGR** | Scaler School of Technology |
+<a href="https://github.com/KartikGupta2007/BoloRegister/blob/main/architecture.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/sys-BoloRegister-dark.svg"><img alt="Architecture of BoloRegister: 206 req/s at 200 users, p99 under 10 ms, 0 errors (load test); a retried save never duplicates: client UUID + INSERT OR IGNORE; visits wait in the phone&#x27;s queue through 5xx and lost network" src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/sys-BoloRegister-light.svg" width="100%"></picture></a>
+<a href="https://github.com/KartikGupta2007/NexusAI#architecture"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/sys-NexusAI-dark.svg"><img alt="Architecture of NexusAI: credits charged before the first SSE byte, so an empty balance is a real 402; every SQL read is owner-scoped: an IDOR needs a SQL bug, not a missing check; memory retrieval and web search run in parallel before Claude answers" src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/sys-NexusAI-light.svg" width="100%"></picture></a>
+<a href="https://github.com/KartikGupta2007/Multiverse-for-Monsoon/blob/main/HLD.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/sys-Multiverse-for-Monsoon-dark.svg"><img alt="Architecture of Multiverse of Monsoon: 10-day forecast in 0.1–0.15 s on a laptop CPU; locked-down box (4 CPUs, 6 GB, no network): 0.5 s per forecast, ~210 MB; zero shock is bit-identical to no shock in 47 of 47 windows" src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/sys-Multiverse-for-Monsoon-light.svg" width="100%"></picture></a>
+<a href="https://github.com/KartikGupta2007/The-Lenny-Growth-Assistant#architecture-at-a-glance"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/sys-The-Lenny-Growth-Assistant-dark.svg"><img alt="Architecture of The Lenny Growth Assistant: off-corpus questions are refused before the LLM runs; ingestion is an offline command that skips files it has already seen; 371 tests, all passing" src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/sys-The-Lenny-Growth-Assistant-light.svg" width="100%"></picture></a>
 
-## 🚀 Featured projects
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/h-design-dark.svg"><img alt="system design: what I studied, and where I used it" src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/h-design-light.svg" width="100%"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/concepts-dark.svg"><img alt="System design concepts from the System Design Cohort (Chai aur Code), tagged with the projects that use them" src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/concepts-light.svg" width="100%"></picture>
+
+<details>
+<summary><b>All projects, with the numbers</b></summary>
 
 | Project | Problem → result | Stack |
 |---|---|---|
-| **[Multiverse of Monsoon](https://github.com/KartikGupta2007/Multiverse-for-Monsoon)**<br><sub>team of 4</sub> | A causal digital twin of India's weather. An ensemble of 3 small residual CNNs (7.9 MB), trained on 17 years of daily data, forecasts 10 days in **0.1–0.15 s on a laptop CPU**. On unseen years: **0.76 °C** day-1 temperature error, about **30 % lower** error than "repeat yesterday", **61–74 %** of heavy-rain days caught. A "what if" shock (say, a 3 °C warmer Bay of Bengal) runs beside the forecast and flows into heat, crop, flood and smoke maps, down to a Bengaluru street. | `PyTorch` `FastAPI` `Svelte` `three.js` |
+| **[BoloRegister](https://github.com/KartikGupta2007/BoloRegister)**<br><sub>voice-first, offline</sub> | India's 23.7 lakh ASHA and Anganwadi workers copy every home visit into paper registers. Here one spoken sentence in any of **10 Indian languages** becomes a checked register row with risk flags (high BP, anaemia, danger signs). Keyless rule parser by default, Claude optional with fallback; offline via a service worker; a fuzz test sends 1,500 random sentences per register; **167 tests**, one `docker compose up`. | `Python` `FastAPI` `SQLite` `Docker` |
 | **[NexusAI](https://github.com/KartikGupta2007/NexusAI)**<br><sub>[live demo](https://nexus-ai-one-xi.vercel.app)</sub> | A Perplexity-style answer engine with memory. Runs RAG and Tavily web search in parallel and streams Claude answers over SSE, citing only sources it was given. BGE-M3 (1024-D) embeddings run in-process and live in pgvector. IDOR protection, concurrency-safe credits, an architecture test that keeps API keys server-side, **200+ tests**. | `React` `TypeScript` `Express` `PostgreSQL + pgvector` `Claude` |
 | **[The Lenny Growth Assistant](https://github.com/KartikGupta2007/The-Lenny-Growth-Assistant)**<br><sub>[live demo](https://the-lenny-growth-assistant.vercel.app)</sub> | Conversational AI grounded in **300+ podcast transcripts (9,800+ chunks)**. An HNSW index with a measured 0.45 cosine-distance cutoff refuses off-corpus questions before the LLM runs (3 of 3 in its eval set). Falls back between Ollama and Claude, renders artifacts in a sandbox, **370+ tests**. | `FastAPI` `React` `PostgreSQL + pgvector` `Alembic` `Ollama` `Claude` |
-| **[BoloRegister](https://github.com/KartikGupta2007/BoloRegister)**<br><sub>voice-first, offline</sub> | India's 23.7 lakh ASHA and Anganwadi workers copy every home visit into paper registers. Here one spoken sentence in any of **10 Indian languages** becomes a checked register row with risk flags (high BP, anaemia, danger signs). Keyless rule parser by default, Claude optional with fallback; offline via a service worker; a fuzz test sends 1,500 random sentences per register; **167 tests**, one `docker compose up`. | `Python` `FastAPI` `SQLite` `Docker` |
+| **[Multiverse of Monsoon](https://github.com/KartikGupta2007/Multiverse-for-Monsoon)**<br><sub>team of 4</sub> | A causal digital twin of India's weather. An ensemble of 3 small residual CNNs (7.9 MB), trained on 17 years of daily data, forecasts 10 days in **0.1–0.15 s on a laptop CPU**. On unseen years: **0.76 °C** day-1 temperature error, about **30 % lower** error than "repeat yesterday", **61–74 %** of heavy-rain days caught. A "what if" shock (say, a 3 °C warmer Bay of Bengal) runs beside the forecast and flows into heat, crop, flood and smoke maps, down to a Bengaluru street. | `PyTorch` `FastAPI` `Svelte` `three.js` |
 | **[Java Shell](https://github.com/KartikGupta2007/Java-Shell-CodeCrafters)**<br><sub>systems</sub> | A POSIX-style shell for CodeCrafters' "Build Your Own Shell". Multi-stage pipelines that mix builtins and external commands, background jobs with `jobs` and automatic reaping, quoting and redirection. | `Java` |
 | **[RESUME GEN-AI](https://github.com/KartikGupta2007/RESUME-GEN-AI)**<br><sub>[live demo](https://resume-gen-ai-one.vercel.app)</sub> | Turns a resume PDF and a job description into an interview plan: role-match score, technical and behavioural questions, skill gaps and a day-by-day roadmap. Structured LLM output validated with Zod, JWT access and refresh cookies, PDF export. | `Preact` `Node.js` `Express` `MongoDB` `OpenAI` |
 | **[Planovate](https://github.com/KartikGupta2007/Planovate)**<br><sub>team · [live demo](https://planovate-iota.vercel.app)</sub> | Upload photos of a room, set a budget, and get an AI renovation plan with ₹ cost estimates and prioritised tasks. | `JavaScript` `AI vision` |
 | **[Mystery Message](https://github.com/KartikGupta2007/Mystery-Message)**<br><sub>[live demo](https://mystery-message-dun.vercel.app)</sub> | Anonymous feedback app with OTP email auth, Zod validation and shareable `u/[username]` links. | `Next.js` `TypeScript` `MongoDB` |
 
-## 🛠️ Tech stack
+</details>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/h-reach-dark.svg"><img alt="reach me: open to backend and SDE internships" src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/h-reach-light.svg" width="100%"></picture>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/skills.svg" alt="Java, Python, TypeScript, JavaScript, HTML, CSS, React, Next.js, Node.js, Express, FastAPI, PyTorch, PostgreSQL, MongoDB, Docker, Git, Linux, Vercel" />
+<a href="https://kartik.is-a.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/link-site-dark.svg"><img alt="kartik.is-a.dev" src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/link-site-light.svg" width="auto"></picture></a>
+<a href="https://linkedin.com/in/kartikgupta-techy"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/link-linkedin-dark.svg"><img alt="linkedin" src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/link-linkedin-light.svg" width="auto"></picture></a>
+<a href="https://x.com/Kartik__Dev"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/link-x-dark.svg"><img alt="x.com/Kartik__Dev" src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/link-x-light.svg" width="auto"></picture></a>
+<a href="mailto:kartikgupta1712@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/link-mail-dark.svg"><img alt="kartikgupta1712@gmail.com" src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/link-mail-light.svg" width="auto"></picture></a>
 </p>
 
-<p align="center"><b>AI / ML:</b> RAG · LLMs · Semantic Search · Vector Embeddings (BGE-M3, nomic-embed-text) · pgvector · Claude · Ollama · PyTorch · Pandas · NumPy</p>
-
-## 📈 GitHub activity
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/stats-dark.svg" />
-    <img src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/stats-light.svg" width="100%" alt="Contributions in the last year, streaks, monthly activity and upstream pull requests, refreshed daily" />
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/contrib-3d-dark.svg" />
-    <img src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/contrib-3d-light.svg" width="100%" alt="3D contribution calendar" />
-  </picture>
-</p>
-
-## 🌱 Right now
-
-- Contributing to Apache Airflow, Apache Beam, Microsoft TypeSpec and ListenBrainz
-- Building AI search and RAG systems that stay grounded in their sources
-- Studying machine learning and statistics at IIT Madras
-- Open to SDE and AI-engineering internships. Reach me at **kartikgupta1712@gmail.com**
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/snake-dark.svg" />
-    <img src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/snake.svg" width="100%" alt="Snake eating the contribution graph" />
-  </picture>
-</p>
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/footer.svg" width="100%" alt="" />
-</p>
+<p align="center"><sub>Every image above is an SVG drawn from the GitHub API by <a href="scripts/update_profile.py">scripts/update_profile.py</a> and redrawn daily by a <a href=".github/workflows/profile.yml">GitHub Action</a>. The hero card's <code>curl</code> works: it fetches the same <code>kartik.json</code>.</sub></p>
