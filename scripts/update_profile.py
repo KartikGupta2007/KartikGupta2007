@@ -53,7 +53,9 @@ def fetch(token: str) -> dict:
     query = """
     query($login: String!, $q: String!) {
       user(login: $login) {
-        repositories(ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) { totalCount }
+        repositories(ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, first: 100) {
+          totalCount nodes { stargazerCount }  # shortcut: sums only the first 100 repos, paginate past that
+        }
         contributionsCollection {
           contributionCalendar { totalContributions weeks { contributionDays { contributionCount } } }
         }
@@ -300,22 +302,26 @@ def hero_svg(info: dict, t: dict) -> str:
 
 # ---------------------------------------------------------------- metrics strip
 
-def metrics_svg(calendar: dict, prs: list[dict], t: dict) -> str:
+def metrics_svg(calendar: dict, prs: list[dict], own_stars: int, t: dict) -> str:
     width, height, gap = 860, 112, 16
-    panel_w = (width - 3 * gap) / 4
     weeks = [sum(d["contributionCount"] for d in week["contributionDays"]) for week in calendar["weeks"]]
     total, counts = calendar["totalContributions"], status_counts(prs)
     colour = {"merged": t["accent"], "approved": t["green"], "open": t["blue"]}
     names = {"merged": "merged", "approved": "approved", "open": "in review"}
-    panels = [("contributions · 52 weeks", f"{total:,}", None), ("upstream pull requests", str(len(prs)), None)]
+    merged = {pr["repository"]["nameWithOwner"]: pr["repository"]["stargazerCount"] for pr in prs
+              if pr["status"] == "merged"}
+    stars = ("stars · merged repos", f"★ {short_count(sum(merged.values()))}",
+             f"{len(merged)} repos · my own ★ {own_stars}")
+    panels = [("contributions · 52 weeks", f"{total:,}", None), ("upstream pull requests", str(len(prs)), None), stars]
     panels += [(m["label"], m["value"], m["note"]) for m in CONFIG["metrics"]]
+    panel_w = (width - (len(panels) - 1) * gap) / len(panels)
     body = []
     for i, (label, value, note) in enumerate(panels):
         x = i * (panel_w + gap)
         inner = panel_w - 28
         body.append(f'<rect x="{x + .5:.1f}" y=".5" width="{panel_w - 1:.1f}" height="{height - 1}" rx="10" '
-                    f'fill="{t["bg"]}" stroke="{t["line"]}"/>' + text(x + 14, 22, label.upper(), 9.5, t["muted"])
-                    + text(x + 14, 58, value, 26, t["text"], weight=700))
+                    f'fill="{t["bg"]}" stroke="{t["line"]}"/>' + text(x + 14, 22, label.upper(), 9, t["muted"])
+                    + text(x + 14, 58, value, 24, t["text"], weight=700))
         if note:
             for j, line in enumerate(wrap(note, int(inner / (10 * CHAR)), 2)):
                 body.append(text(x + 14, 84 + j * 14, line, 10, t["muted"]))
@@ -334,7 +340,8 @@ def metrics_svg(calendar: dict, prs: list[dict], t: dict) -> str:
             legend = " · ".join(f"{counts[key]} {names[key]}" for key in STATUS_RANK if counts[key]) or "none yet"
             for j, line in enumerate(wrap(legend, int(inner / (10 * CHAR)), 2)):
                 body.append(text(x + 14, 94 + j * 13, line, 10, t["muted"]))
-    label = f"{total:,} contributions in 52 weeks; {len(prs)} upstream pull requests; " + "; ".join(
+    label = (f"{total:,} contributions in 52 weeks; {len(prs)} upstream pull requests; {stars[0]}: {stars[1]}, "
+             f"{stars[2]}; ") + "; ".join(
         f"{m['label']}: {m['value']}, {m['note']}" for m in CONFIG["metrics"])
     return svg(width, height, label, "".join(body))
 
@@ -650,11 +657,12 @@ def main() -> None:
     calendar = data["user"]["contributionsCollection"]["contributionCalendar"]
     packages = [npm(pkg["name"], now.date()) for pkg in CONFIG["packages"]]
     info = about(data, prs, packages, now)
+    own_stars = sum(repo["stargazerCount"] for repo in data["user"]["repositories"]["nodes"])
     (out / "kartik.json").write_text(json.dumps(info, ensure_ascii=False, indent=2) + "\n")
     for name, t in THEMES.items():
         images = {
             "hero": hero_svg(info, t),
-            "metrics": metrics_svg(calendar, prs, t),
+            "metrics": metrics_svg(calendar, prs, own_stars, t),
             "upstream-log": log_svg(prs, t),
             **{f"h-{key}": header_svg(title, caption, t) for key, (title, caption) in HEADERS.items()},
             **{pr_name(pr): pr_card_svg(pr, t) for pr in prs if pr["status"] != "open"},
