@@ -17,6 +17,7 @@ import sys
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from html import escape
+from itertools import accumulate
 from pathlib import Path
 
 USER = os.environ.get("PROFILE_USER", "KartikGupta2007")
@@ -451,20 +452,15 @@ def package_svg(pkg: dict, command: str, t: dict) -> str:
     ]
     for i, line in enumerate(wrap(pkg["description"], int(560 / (11.5 * CHAR)), 3)):
         body.append(text(24, 62 + i * 16, line, 11.5, t["muted"]))
-    window = 30  # the last 30 days, empty before the first publish
-    days = ([("", None)] * window + pkg["daily"])[-window:]
-    peak, slot = max((n for _, n in days if n), default=0) or 1, (width - 48) / window
-    for i, (day, n) in enumerate(days):
-        x = 24 + i * slot
-        if n is None:
-            body.append(f'<rect x="{x + 1:.1f}" y="{bars_top + bars_h - 1}" width="{slot - 2:.1f}" height="1" fill="{t["line"]}"/>')
-            continue
-        h = max(2, n / peak * bars_h)
-        body.append(f'<rect x="{x + 1:.1f}" y="{bars_top + bars_h - h:.1f}" width="{slot - 2:.1f}" height="{h:.1f}" rx="2" '
-                    f'fill="{t["accent"]}"><title>{n:,} on {day}</title></rect>')
+    # running total from 0 at the first publish to yesterday, so the line ends at the all-time count
+    totals = [0, *accumulate(n for _, n in pkg["daily"])] if pkg["daily"] else [0, 0]
+    peak, step, base = totals[-1] or 1, (width - 48) / (len(totals) - 1), bars_top + bars_h
+    points = " ".join(f"{24 + i * step:.1f},{base - n / peak * bars_h:.1f}" for i, n in enumerate(totals))
+    body.append(f'<polygon points="24,{base} {points} {width - 24},{base}" fill="{t["accent"]}" fill-opacity="0.18"/>')
+    body.append(f'<polyline points="{points}" fill="none" stroke="{t["accent"]}" stroke-width="2" stroke-linejoin="round"/>')
     body.append(f'<text x="24" y="{height - 18}" font-size="12.5" fill="{t["pink"]}">$ <tspan fill="{t["text"]}">'
                 f"{esc(command)}</tspan></text>")
-    body.append(text(width - 24, height - 18, f"daily downloads, last 30 days · published {pkg['created']}", 10.5,
+    body.append(text(width - 24, height - 18, f"total downloads since publish on {pkg['created']}", 10.5,
                      t["muted"], "end"))
     label = f"{pkg['name']} on npm: {pkg['total']:,} downloads, {pkg['last_week']:,} in the last 7 days. {pkg['description']}"
     return svg(width, height, label, "".join(body))
