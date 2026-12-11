@@ -5,7 +5,7 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/h-upstream-dark.svg"><img alt="upstream: pull requests to other projects" src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/h-upstream-light.svg" width="100%"></picture>
 
 <!-- OSS:START -->
-<a href="https://github.com/search?q=is%3Apr+author%3AKartikGupta2007+-user%3AKartikGupta2007&type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/upstream-log-dark.svg"><img alt="17 upstream pull requests: 7 merged, 0 approved, 10 in review" src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/upstream-log-light.svg" width="100%"></picture></a>
+<a href="https://github.com/search?q=is%3Apr+author%3AKartikGupta2007+-user%3AKartikGupta2007&type=pullrequests"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/upstream-log-dark.svg"><img alt="20 upstream pull requests: 8 merged, 0 approved, 12 in review" src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/upstream-log-light.svg" width="100%"></picture></a>
 
 <p>
 <a href="https://github.com/apache/airflow/pull/78102"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/pr-apache-airflow-78102-dark.svg"><img alt="merged: apache/airflow#78102 UI: Highlight table rows on hover" src="https://raw.githubusercontent.com/KartikGupta2007/KartikGupta2007/output/pr-apache-airflow-78102-light.svg" width="49%"></picture></a>
