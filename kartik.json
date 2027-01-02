@@ -1,0 +1,53 @@
+{
+  "name": "Kartik Gupta",
+  "role": "Backend engineer",
+  "focus": [
+    "distributed systems",
+    "system design",
+    "APIs and databases",
+    "data pipelines"
+  ],
+  "based_in": "Bengaluru, India",
+  "upstream_prs": {
+    "total": 23,
+    "merged": 12,
+    "approved": 0,
+    "in_review": 11
+  },
+  "orgs": [
+    "apache",
+    "microsoft",
+    "scikit-hep",
+    "cytoscape",
+    "jlab-sensing",
+    "openvinotoolkit",
+    "metabrainz"
+  ],
+  "latest_pr": "openvinotoolkit/openvino.genai#5592",
+  "npm_downloads": {
+    "aurafarm": 2254
+  },
+  "stack": [
+    "Python",
+    "TypeScript",
+    "Java",
+    "FastAPI",
+    "Express",
+    "PostgreSQL",
+    "pgvector",
+    "SQLite",
+    "Docker"
+  ],
+  "studying": [
+    "BS Data Science · IIT Madras",
+    "CS & AI program · Scaler School of Technology"
+  ],
+  "completed": [
+    "System Design Cohort · Chai aur Code (2026)"
+  ],
+  "dsa": "400+ problems · Codeforces + LeetCode",
+  "open_to": "backend and SDE internships",
+  "contact": "kartikgupta1712@gmail.com",
+  "public_repos": 39,
+  "updated_at": "2027-01-02T10:15Z"
+}
